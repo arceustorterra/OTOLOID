@@ -24,6 +24,9 @@ namespace OpenUtau.App.ViewModels {
         public USinger Singer => track.Singer;
         public Phonemizer Phonemizer => track.Phonemizer;
         public string PhonemizerTag => track.Phonemizer.Tag;
+        /// <summary>The language tag, marked with a lock when the voicebank fixes it.</summary>
+        public string LanguageLabel => track.GetLockedPhonemizer() != null
+            ? $"\U0001F512 {PhonemizerTag}" : PhonemizerTag;
         public Core.Render.IRenderer Renderer => track.RendererSettings.Renderer;
         public ReactiveCommand<USinger, RxVoid> SelectSingerCommand { get; }
         public IReadOnlyList<MenuItemViewModel>? PhonemizerMenuItems { get; set; }
@@ -81,6 +84,7 @@ namespace OpenUtau.App.ViewModels {
                 }
                 MessageBus.Current.SendMessage(new TracksRefreshEvent());
                 this.RaisePropertyChanged(nameof(Singer));
+                this.RaisePropertyChanged(nameof(LanguageLabel));
                 this.RaisePropertyChanged(nameof(Renderer));
                 RefreshAvatar();
             });
@@ -106,6 +110,7 @@ namespace OpenUtau.App.ViewModels {
                 }
                 this.RaisePropertyChanged(nameof(Phonemizer));
                 this.RaisePropertyChanged(nameof(PhonemizerTag));
+                this.RaisePropertyChanged(nameof(LanguageLabel));
             });
             SelectRendererCommand = ReactiveCommand.Create<string>(name => {
                 var settings = new URenderSettings {
@@ -401,6 +406,7 @@ namespace OpenUtau.App.ViewModels {
             this.RaisePropertyChanged(nameof(TrackColor));
             this.RaisePropertyChanged(nameof(Phonemizer));
             this.RaisePropertyChanged(nameof(PhonemizerTag));
+            this.RaisePropertyChanged(nameof(LanguageLabel));
             this.RaisePropertyChanged(nameof(Renderer));
             this.RaisePropertyChanged(nameof(Mute));
             this.RaisePropertyChanged(nameof(Muted));

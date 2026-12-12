@@ -1502,41 +1502,43 @@ namespace OpenUtau.App.Views {
             var hitPartControl = visuals
                 .Select(v => v.FindAncestorOfType<PartControl>(includeSelf: true))
                 .FirstOrDefault(pc => pc != null);    
-            if (hitPartControl?.part is UVoicePart) {
+            if (hitPartControl?.part is UVoicePart voicePart) {
+                int tick = viewModel.TracksViewModel.PointToTick(args.GetPosition(canvas));
+                await OpenPianoRollAsync(voicePart, tick);
+            }
+        }
+
+        // Two requests close together must not create two piano rolls.
+        readonly SemaphoreSlim pianoRollOpen = new SemaphoreSlim(1, 1);
+
+        async Task OpenPianoRollAsync(UVoicePart part, int tick) {
+            await pianoRollOpen.WaitAsync();
+            try {
                 if (pianoRoll == null) {
                     LoadingWindow.BeginLoading(this);
 
                     var model = await Task.Run<PianoRollViewModel>(() => new PianoRollViewModel());
 
                     // Let's attach when needed to avoid startup slowdowns
-                    pianoRoll = new PianoRoll(model) {
+                    var created = new PianoRoll(model) {
                         MainWindow = this
                     };
-
-                    if (Preferences.Default.DetachPianoRoll) {
-                        viewModel.ShowPianoRoll = false;
-                        pianoRollWindow = new(pianoRoll);
-                    } else {
-                        PianoRollContainer.Content = pianoRoll;
-                    }
+                    PianoRollContainer.Content = created;
 
                     await Task.Run(() =>
-                        pianoRoll.InitializePianoRollWindowAsync()
+                        created.InitializePianoRollWindowAsync()
                     );
                     LoadingWindow.EndLoading();
 
-                    pianoRoll.ViewModel.PlaybackViewModel = viewModel.PlaybackViewModel;
+                    created.ViewModel.PlaybackViewModel = viewModel.PlaybackViewModel;
+                    pianoRoll = created;
                 }
-                if (pianoRollWindow != null) {
-                    pianoRollWindow.Show();
-                    pianoRollWindow.Activate();
-                } else {
-                    viewModel.ShowPianoRoll = true;
-                    pianoRoll.Focus();
-                }
-                int tick = viewModel.TracksViewModel.PointToTick(args.GetPosition(canvas));
-                DocManager.Inst.ExecuteCmd(new LoadPartNotification(hitPartControl.part, DocManager.Inst.Project, tick));
+                viewModel.ShowPianoRoll = true;
+                pianoRoll.Focus();
+                DocManager.Inst.ExecuteCmd(new LoadPartNotification(part, DocManager.Inst.Project, tick));
                 pianoRoll.AttachExpressions();
+            } finally {
+                pianoRollOpen.Release();
             }
         }
 
@@ -2289,6 +2291,15 @@ namespace OpenUtau.App.Views {
             } else if (cmd is LicenseKeyRequestNotification licenseRequest) {
                 Dispatcher.UIThread.Post(() => _ = PromptLicenseKeysAsync(licenseRequest.singer));
             } else if (cmd is LoadProjectNotification) {
+                // Show the musical editor straight away when the project has something to edit.
+                Dispatcher.UIThread.Post(() => {
+                    var first = DocManager.Inst.Project.parts.OfType<UVoicePart>()
+                        .OrderBy(part => part.trackNo).ThenBy(part => part.position)
+                        .FirstOrDefault();
+                    if (first != null) {
+                        _ = OpenPianoRollAsync(first, first.position);
+                    }
+                });
                 Dispatcher.UIThread.Post(() => _ = PromptLicenseKeysAsync(
                     DocManager.Inst.Project.tracks
                         .Select(track => track.Singer)

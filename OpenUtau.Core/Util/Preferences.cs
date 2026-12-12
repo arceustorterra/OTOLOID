@@ -121,6 +121,8 @@ namespace OpenUtau.Core.Util {
                     if (!Renderers.getRendererOptions().Contains(Default.DefaultRenderer)) Default.DefaultRenderer = string.Empty;
                     if (!Onnx.getRunnerOptions().Contains(Default.OnnxRunner)) Default.OnnxRunner = string.Empty;
                     if (OS.IsWindows()) Default.WinePath = string.Empty;
+                    // OTOLOID keeps the piano roll in the main window.
+                    Default.DetachPianoRoll = false;
                     if (Default.Theme != null) {
                         Default.ThemeName = Default.Theme switch {
                             1 => "Dark",
@@ -317,7 +319,7 @@ namespace OpenUtau.Core.Util {
                 errors.txt
                 """;
             public string RecoveryPath = string.Empty;
-            public bool DetachPianoRoll = true;
+            public bool DetachPianoRoll = false;
 
             // ----- Mix FX (post-processing) -----
             // Per-track FX state lives in UTrack.MixFx and the project ustx.
