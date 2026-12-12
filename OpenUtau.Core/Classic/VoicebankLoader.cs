@@ -114,7 +114,9 @@ namespace OpenUtau.Classic {
             if (bankConfig != null) {
                 ApplyConfig(voicebank, bankConfig);
             }
-            voicebank.LockedLanguage = LoidConfig.Load(dir).Lang;
+            var loid = LoidConfig.Load(dir);
+            voicebank.LockedLanguage = loid.Lang;
+            voicebank.LicenseKeyHash = loid.LicenseKeyHash;
         }
 
         public static void ParseCharacterTxt(Voicebank voicebank, Stream stream, string filePath, string basePath, Encoding encoding) {

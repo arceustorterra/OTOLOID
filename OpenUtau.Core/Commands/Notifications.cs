@@ -115,6 +115,15 @@ namespace OpenUtau.Core {
         public override string ToString() => "Save project";
     }
 
+    /// <summary>Asks the window to prompt for a locked voicebank's license key.</summary>
+    public class LicenseKeyRequestNotification : UNotification {
+        public readonly USinger singer;
+        public LicenseKeyRequestNotification(USinger singer) {
+            this.singer = singer;
+        }
+        public override string ToString() => "License key request";
+    }
+
     public class ValidateProjectNotification : UNotification {
         public override string ToString() => "Validate Project";
     }

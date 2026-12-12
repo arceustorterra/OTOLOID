@@ -14,6 +14,9 @@ namespace OpenUtau.Classic {
         /// <summary>The phonemizer the voicebank is locked to, or null if it is not locked.</summary>
         public string? Lang;
 
+        /// <summary>The "licensekey:" value, or null if the voicebank needs no key.</summary>
+        public string? LicenseKeyHash;
+
         public static LoidConfig Load(string voicebankDir) {
             var config = new LoidConfig();
             var path = Path.Combine(voicebankDir, kFileName);
@@ -23,9 +26,14 @@ namespace OpenUtau.Classic {
             try {
                 foreach (var line in File.ReadAllLines(path)) {
                     var parts = line.Split(':', 2);
-                    if (parts.Length == 2 && parts[0].Trim().Equals("lang", StringComparison.OrdinalIgnoreCase)
-                        && !string.IsNullOrWhiteSpace(parts[1])) {
+                    if (parts.Length != 2 || string.IsNullOrWhiteSpace(parts[1])) {
+                        continue;
+                    }
+                    var name = parts[0].Trim();
+                    if (name.Equals("lang", StringComparison.OrdinalIgnoreCase)) {
                         config.Lang = parts[1].Trim();
+                    } else if (name.Equals("licensekey", StringComparison.OrdinalIgnoreCase)) {
+                        config.LicenseKeyHash = parts[1].Trim();
                     }
                 }
             } catch (Exception e) {

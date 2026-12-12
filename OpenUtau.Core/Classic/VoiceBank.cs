@@ -22,6 +22,8 @@ namespace OpenUtau.Classic {
         public string DefaultPhonemizer;
         /// <summary>"lang:" in loid.txt.</summary>
         public string? LockedLanguage;
+        /// <summary>"licensekey:" in loid.txt.</summary>
+        public string? LicenseKeyHash;
         public Encoding TextFileEncoding;
         public USingerType SingerType = USingerType.Classic;
         public List<OtoSet> OtoSets = new List<OtoSet>();

@@ -75,6 +75,10 @@ namespace OpenUtau.App.ViewModels {
                     Preferences.Save();
                     MessageBus.Current.SendMessage(new PianorollRefreshEvent("Part"));
                 }
+                // Also when the same singer is picked again, so a cancelled prompt can be reopened.
+                if (singer != null && singer.Found && singer.IsLicenseLocked) {
+                    DocManager.Inst.ExecuteCmd(new LicenseKeyRequestNotification(singer));
+                }
                 MessageBus.Current.SendMessage(new TracksRefreshEvent());
                 this.RaisePropertyChanged(nameof(Singer));
                 this.RaisePropertyChanged(nameof(Renderer));

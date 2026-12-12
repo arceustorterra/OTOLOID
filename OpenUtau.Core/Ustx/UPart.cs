@@ -145,6 +145,22 @@ namespace OpenUtau.Core.Ustx {
             overridePhonemizers.Clear();
         }
 
+        /// <summary>
+        /// Leaves the part with nothing to sing, and makes any phonemizer or phrase
+        /// result still on its way count as out of date.
+        /// </summary>
+        void Silence() {
+            long generation = ++phraseGeneration;
+            lock (this) {
+                notesTimestamp = phonemesTimestamp = DateTime.Now.ToFileTimeUtc();
+                phonemizerResponse = null;
+                phonemes.Clear();
+                renderPhrases.Clear();
+                phraseAppliedGeneration = generation;
+            }
+            phraseGate.MarkCompleted(generation);
+        }
+
         public override void Validate(ValidateOptions options, UProject project, UTrack track) {
             UNote lastNote = null;
             foreach (UNote note in notes) {
@@ -166,6 +182,10 @@ namespace OpenUtau.Core.Ustx {
             }
             foreach (UNote note in notes) {
                 note.Validate(options, project, track, this);
+            }
+            if (track.Singer != null && track.Singer.Found && track.Singer.IsLicenseLocked) {
+                Silence();
+                return;
             }
             if (!options.SkipPhonemizer) {
                 var noteIndexes = new List<int>();

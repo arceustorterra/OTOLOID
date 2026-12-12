@@ -34,6 +34,7 @@ namespace OpenUtau.Core.DiffSinger {
         public override string Sample => voicebank.Sample == null ? null : Path.Combine(Location, voicebank.Sample);
         public override string DefaultPhonemizer => voicebank.DefaultPhonemizer;
         public override string? LockedLanguage => voicebank.LockedLanguage;
+        public override string? LicenseKeyHash => voicebank.LicenseKeyHash;
         public override Encoding TextFileEncoding => voicebank.TextFileEncoding;
         public override IList<USubbank> Subbanks => subbanks;
         public override IList<UOto> Otos => otos;

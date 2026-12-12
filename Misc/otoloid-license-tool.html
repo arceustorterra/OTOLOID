@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTOLOID license key tool</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 16px; background: #fff; color: #222; }
+  input, textarea, button { font: inherit; box-sizing: border-box; padding: .5rem; }
+  input, textarea { width: 100%; margin: .25rem 0 .75rem; }
+  textarea { font-family: monospace; }
+</style>
+</head>
+<body>
+<h1>OTOLOID license key tool</h1>
+<p>For voicebank creators. This works offline and sends nothing anywhere.</p>
+<label for="key">License key to give your users</label>
+<input id="key" autocomplete="off" spellcheck="false">
+<button id="random">Make a random key</button>
+<button id="make">Make loid.txt line</button>
+<p id="status" role="status"></p>
+<label for="line">Put this line in your voicebank's loid.txt</label>
+<textarea id="line" rows="4" readonly></textarea>
+<p>Keep the key somewhere safe: it cannot be recovered from the line.</p>
+<script>
+const $ = id => document.getElementById(id);
+const base64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+
+async function licenseLine(key, salt) {
+  const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), 'PBKDF2', false, ['deriveBits']);
+  const hash = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 200000 }, material, 256);
+  return `licensekey: pbkdf2:200000:${base64(salt)}:${base64(hash)}`;
+}
+
+$('random').onclick = () => {
+  // No 0/O or 1/I, which are easy to mistype.
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const chars = [...crypto.getRandomValues(new Uint8Array(16))].map(b => letters[b % 32]).join('');
+  $('key').value = chars.match(/.{4}/g).join('-');
+  $('line').value = '';
+};
+$('key').oninput = () => { $('line').value = ''; };
+$('make').onclick = async () => {
+  const key = $('key').value.trim();
+  if (!key) { $('status').textContent = 'Type a key first.'; return; }
+  $('line').value = await licenseLine(key, crypto.getRandomValues(new Uint8Array(16)));
+  $('status').textContent = 'Done.';
+};
+</script>
+</body>
+</html>

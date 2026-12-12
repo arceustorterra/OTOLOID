@@ -2286,6 +2286,54 @@ namespace OpenUtau.App.Views {
                 if (movePartCommand.part is UVoicePart voicePart) {
                     partsCanvas.SetAllRenderPhrases(voicePart, false);
                 }
+            } else if (cmd is LicenseKeyRequestNotification licenseRequest) {
+                Dispatcher.UIThread.Post(() => _ = PromptLicenseKeysAsync(licenseRequest.singer));
+            } else if (cmd is LoadProjectNotification) {
+                Dispatcher.UIThread.Post(() => _ = PromptLicenseKeysAsync(
+                    DocManager.Inst.Project.tracks
+                        .Select(track => track.Singer)
+                        .Where(singer => singer != null && singer.Found)
+                        .ToArray()));
+            }
+        }
+
+        // One prompt at a time, however many requests arrive together.
+        readonly SemaphoreSlim licensePrompt = new SemaphoreSlim(1, 1);
+
+        async Task PromptLicenseKeysAsync(params USinger[] singers) {
+            await licensePrompt.WaitAsync();
+            try {
+                foreach (var singer in singers) {
+                    while (singer.IsLicenseLocked) {
+                        if (!LicenseKey.IsValidHash(singer.LicenseKeyHash)) {
+                            await MessageBox.Show(this,
+                                $"{singer.Name} stays locked: the licensekey line in its loid.txt is not valid. Please contact the voicebank's creator.",
+                                "License key", MessageBox.MessageBoxButtons.Ok);
+                            break;
+                        }
+                        string? key = null;
+                        var dialog = new TypeInDialog() { Title = "License key", Height = 200 };
+                        dialog.SetPrompt($"{singer.Name} is locked. Enter its license key to use it.");
+                        dialog.onFinish = text => key = text;
+                        await dialog.ShowDialog(this);
+                        if (key == null) {
+                            break;
+                        }
+                        if (singer.TryUnlock(key)) {
+                            Preferences.Save();
+                            DocManager.Inst.ExecuteCmd(new ValidateProjectNotification());
+                            DocManager.Inst.ExecuteCmd(new PreRenderNotification());
+                            MessageBus.Current.SendMessage(new PianorollRefreshEvent("Part"));
+                        } else {
+                            await MessageBox.Show(this, "That key is not correct.",
+                                "License key", MessageBox.MessageBoxButtons.Ok);
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                Log.Error(e, "Failed to ask for a license key");
+            } finally {
+                licensePrompt.Release();
             }
         }
     }

@@ -162,11 +162,17 @@ namespace OpenUtau.App.ViewModels {
                     var installer = new VoicebankInstaller(basePath, (progress, info) => {
                         DocManager.Inst.ExecuteCmd(new ProgressBarNotification(progress, info));
                     }, archiveEncoding, textEncoding);
+                    var oldSingers = SingerManager.Inst.Singers.Keys.ToHashSet();
                     installer.Install(archiveFilePath, SingerType);
 
                     new Task(() => {
                         DocManager.Inst.ExecuteCmd(new ProgressBarNotification(0, ThemeManager.GetString("singersetup.succeeded")));
                         DocManager.Inst.ExecuteCmd(new SingersChangedNotification());
+                        foreach (var singer in SingerManager.Inst.Singers.Values
+                            .Where(singer => !oldSingers.Contains(singer.Id) && singer.IsLicenseLocked)
+                            .ToArray()) {
+                            DocManager.Inst.ExecuteCmd(new LicenseKeyRequestNotification(singer));
+                        }
                     }).Start(DocManager.Inst.MainScheduler);
                 } catch {
                     new Task(() => {

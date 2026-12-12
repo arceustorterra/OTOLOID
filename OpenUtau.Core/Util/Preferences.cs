@@ -222,6 +222,7 @@ namespace OpenUtau.Core.Util {
             public List<string> RecentSingers = new List<string>();
             public List<string> FavoriteSingers = new List<string>();
             public Dictionary<string, string> SingerPhonemizers = new Dictionary<string, string>();
+            public Dictionary<string, string> SingerLicenseKeys = new Dictionary<string, string>();
             public List<string> RecentPhonemizers = new List<string>();
             public uint AudioBackEnd = 0; // 0 = Automatic, 1 = MiniAudio, 2 = SDL
             public bool UseSystemDefaultAudioDevice = true;

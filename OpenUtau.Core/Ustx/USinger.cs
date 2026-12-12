@@ -227,6 +227,20 @@ namespace OpenUtau.Core.Ustx {
         public virtual string DefaultPhonemizer { get; }
         /// <summary>"lang:" in the voicebank's loid.txt. Null if the voicebank is not locked.</summary>
         public virtual string? LockedLanguage => null;
+        /// <summary>"licensekey:" in the voicebank's loid.txt. Null if no key is needed.</summary>
+        public virtual string? LicenseKeyHash => null;
+        /// <summary>A locked voicebank cannot sing until the right key has been entered.</summary>
+        public bool IsLicenseLocked => LicenseKeyHash != null && !(
+            Util.Preferences.Default.SingerLicenseKeys.TryGetValue(Id ?? string.Empty, out var key)
+            && OpenUtau.Classic.LicenseKey.Matches(key, LicenseKeyHash));
+        /// <summary>Remembers the key if it is the right one. The caller saves preferences.</summary>
+        public bool TryUnlock(string key) {
+            if (!OpenUtau.Classic.LicenseKey.Matches(key, LicenseKeyHash)) {
+                return false;
+            }
+            Util.Preferences.Default.SingerLicenseKeys[Id ?? string.Empty] = key.Trim();
+            return true;
+        }
         public virtual Encoding TextFileEncoding => Encoding.UTF8;
         public virtual IList<USubbank> Subbanks { get; }
         public virtual IList<UOto> Otos => emptyOtos;
