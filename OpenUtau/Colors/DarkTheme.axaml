@@ -51,4 +51,11 @@
     <GradientStop Offset="0" Color="#3A3F45"/>
     <GradientStop Offset="1" Color="#2A2E33"/>
   </LinearGradientBrush>
+  <SolidColorBrush x:Key="ExpColumnBrush" Color="#1C232B"/>
+  <SolidColorBrush x:Key="ExpTabBrush" Color="#2B333C"/>
+  <SolidColorBrush x:Key="ExpTabNameBrush" Color="#DDE3E8"/>
+  <SolidColorBrush x:Key="ExpTabActiveBrush" Color="#7FD6CC"/>
+  <SolidColorBrush x:Key="ExpTabActiveNameBrush" Color="#0F252A"/>
+  <SolidColorBrush x:Key="ExpTabShadowBrush" Color="#3A444F"/>
+  <SolidColorBrush x:Key="ExpTabShadowNameBrush" Color="#7FD6CC"/>
 </ResourceDictionary>

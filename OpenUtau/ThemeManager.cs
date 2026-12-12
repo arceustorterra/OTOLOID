@@ -49,6 +49,11 @@ namespace OpenUtau.App {
         public static IBrush CenterKeyNameBrush = Brushes.Black;
         public static IBrush BlackKeyBrush = Brushes.Black;
         public static IBrush BlackKeyNameBrush = Brushes.White;
+        public static IBrush NoteBrush = new SolidColorBrush(Color.Parse("#7FD6CC"));
+        public static IPen NotePen = new Pen(new SolidColorBrush(Color.Parse("#07505F")), 1);
+        public static IBrush NoteSelectedBrush = new SolidColorBrush(Color.Parse("#FDBA74"));
+        public static IPen NoteSelectedPen = new Pen(new SolidColorBrush(Color.Parse("#C2410C")), 1);
+        public static IBrush NoteTextBrush = new SolidColorBrush(Color.Parse("#0F252A"));
         public static IBrush ExpBrush = Brushes.White;
         public static IBrush ExpNameBrush = Brushes.Black;
         public static IBrush ExpShadowBrush = Brushes.Gray;
@@ -156,6 +161,7 @@ namespace OpenUtau.App {
                 RealCurvePen = new Pen(RealCurveStrokeBrush, 2, DashStyle.Dash);
             }
             SetKeyboardBrush();
+            SetNoteAndTabBrushes();
             TextLayoutCache.Clear();
             MessageBus.Current.SendMessage(new ThemeChangedEvent());
         }
@@ -177,6 +183,20 @@ namespace OpenUtau.App {
                 SetKeyboardBrush();
             } catch { }
             MessageBus.Current.SendMessage(new ThemeChangedEvent());
+        }
+        private static void SetNoteAndTabBrushes() {
+            if (Application.Current == null) {
+                return;
+            }
+            var resDict = Application.Current.Resources;
+            IBrush Get(string key, IBrush fallback) =>
+                resDict.TryGetResource(key, ThemeVariant.Default, out var value) && value is IBrush brush ? brush : fallback;
+            ExpBrush = Get("ExpTabBrush", ExpBrush);
+            ExpNameBrush = Get("ExpTabNameBrush", ExpNameBrush);
+            ExpActiveBrush = Get("ExpTabActiveBrush", ExpActiveBrush);
+            ExpActiveNameBrush = Get("ExpTabActiveNameBrush", ExpActiveNameBrush);
+            ExpShadowBrush = Get("ExpTabShadowBrush", ExpShadowBrush);
+            ExpShadowNameBrush = Get("ExpTabShadowNameBrush", ExpShadowNameBrush);
         }
         private static void SetKeyboardBrush() {
             if (Application.Current == null) {
@@ -204,12 +224,6 @@ namespace OpenUtau.App {
                     if (resDict.TryGetResource("BlackKeyNameBrush", themeVariant, out outVar)) {
                         BlackKeyNameBrush = (IBrush)outVar!;
                     }
-                    ExpBrush = BlackKeyBrush;
-                    ExpNameBrush = BlackKeyNameBrush;
-                    ExpActiveBrush = WhiteKeyBrush;
-                    ExpActiveNameBrush = WhiteKeyNameBrush;
-                    ExpShadowBrush = CenterKeyBrush;
-                    ExpShadowNameBrush = CenterKeyNameBrush;
                 } else { // LightMode
                     if (resDict.TryGetResource("SelectedTrackAccentBrush", themeVariant, out outVar)) {
                         CenterKeyNameBrush = (IBrush)outVar!;
@@ -225,12 +239,6 @@ namespace OpenUtau.App {
                     if (resDict.TryGetResource("BlackKeyNameBrush", themeVariant, out outVar)) {
                         BlackKeyNameBrush = (IBrush)outVar!;
                     }
-                    ExpBrush = WhiteKeyBrush;
-                    ExpNameBrush = WhiteKeyNameBrush;
-                    ExpActiveBrush = BlackKeyBrush;
-                    ExpActiveNameBrush = BlackKeyNameBrush;
-                    ExpShadowBrush = CenterKeyBrush;
-                    ExpShadowNameBrush = CenterKeyNameBrush;
                 }
             } else { // DefColor
                 if (resDict.TryGetResource("WhiteKeyBrush", themeVariant, out outVar)) {
@@ -250,21 +258,6 @@ namespace OpenUtau.App {
                 }
                 if (resDict.TryGetResource("BlackKeyNameBrush", themeVariant, out outVar)) {
                     BlackKeyNameBrush = (IBrush)outVar!;
-                }
-                if (!IsDarkMode) {
-                    ExpBrush = WhiteKeyBrush;
-                    ExpNameBrush = WhiteKeyNameBrush;
-                    ExpActiveBrush = BlackKeyBrush;
-                    ExpActiveNameBrush = BlackKeyNameBrush;
-                    ExpShadowBrush = CenterKeyBrush;
-                    ExpShadowNameBrush = CenterKeyNameBrush;
-                } else {
-                    ExpBrush = BlackKeyBrush;
-                    ExpNameBrush = BlackKeyNameBrush;
-                    ExpActiveBrush = WhiteKeyBrush;
-                    ExpActiveNameBrush = WhiteKeyNameBrush;
-                    ExpShadowBrush = CenterKeyBrush;
-                    ExpShadowNameBrush = CenterKeyNameBrush;
                 }
             }
         }

@@ -13,7 +13,19 @@
     <StyleInclude Source="/Styles/PianoRollStyles.axaml"/>
   </UserControl.Styles>
   <Border>
-    <Grid Margin="{Binding $parent[Window].OffScreenMargin}" PointerMoved="BackgroundPointerMoved">
+    <DockPanel Margin="{Binding $parent[Window].OffScreenMargin}">
+    <Border DockPanel.Dock="Top" Name="EditorHeader" Height="30" Padding="10,0"
+            Background="{DynamicResource ToolbarBrush}"
+            BorderThickness="0,1" BorderBrush="{DynamicResource NeutralAccentBrush}">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="Musical Editor" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="1" Margin="14,0" Text="{Binding NotesViewModel.WindowTitle}" FontSize="12" Opacity="0.75"
+                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Grid.Column="2" Name="LanguageLockText" Text="{Binding NotesViewModel.LanguageLock}" FontSize="12" FontWeight="SemiBold"
+                   VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+    <Grid PointerMoved="BackgroundPointerMoved">
       <Grid.RowDefinitions>
         <RowDefinition Height="24"/>
         <RowDefinition Height="24"/>
@@ -64,6 +76,7 @@
                          PointerPressed="KeyboardPointerPressed"
                          PointerMoved="KeyboardPointerMoved"
                          PointerReleased="KeyboardPointerReleased"/>
+      <Border Grid.Column="0" Grid.Row="5" Background="{DynamicResource ExpColumnBrush}" IsVisible="{Binding NotesViewModel.ShowExpressions}"/>
       <Grid Grid.Column="0" Grid.Row="5" IsVisible="{Binding NotesViewModel.ShowExpressions}">
         <Grid.RowDefinitions>
           <RowDefinition Height="*"/>
@@ -770,5 +783,6 @@
       </Canvas>
       <ProgressBar Grid.Row="6" Grid.ColumnSpan="4" Value="{Binding Progress}" IsVisible="{Binding PianoRollDetached}"/>
     </Grid>
+    </DockPanel>
   </Border>
 </UserControl>

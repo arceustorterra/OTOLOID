@@ -609,17 +609,19 @@ namespace OpenUtau.App.Controls {
             }
             // apply the transparent/greyed-out brush if an error was found
             var brush = selectedNotes.Contains(note)
-                ? (hasError ? ThemeManager.AccentBrush3Semi : ThemeManager.AccentBrush2)
-                : (hasError ? ThemeManager.NeutralAccentBrushSemi : ThemeManager.AccentBrush1);
+                ? (hasError ? ThemeManager.AccentBrush3Semi : ThemeManager.NoteSelectedBrush)
+                : (hasError ? ThemeManager.NeutralAccentBrushSemi : ThemeManager.NoteBrush);
             if (!selectedNotes.Contains(note)) {
                 float highlight = ShowPlaybackNoteHighlight
                     ? (note == activePlaybackNote ? activeHighlight : note == fadingPlaybackNote ? fadingHighlight : 0)
                     : 0;
                 if (highlight > 0.001f) {
-                    brush = BlendBrush(brush, hasError ? ThemeManager.AccentBrush3Semi : ThemeManager.AccentBrush2, highlight);
+                    brush = BlendBrush(brush, hasError ? ThemeManager.AccentBrush3Semi : ThemeManager.NoteSelectedBrush, highlight);
                 }
             }
-            context.DrawRectangle(brush, null, new Rect(leftTop, rightBottom), 2, 2);
+            var border = hasError ? ThemeManager.NeutralAccentPen
+                : selectedNotes.Contains(note) ? ThemeManager.NoteSelectedPen : ThemeManager.NotePen;
+            context.DrawRectangle(brush, border, new Rect(leftTop, rightBottom).Deflate(0.5), 3, 3);
             if (Preferences.Default.NoteHoverGlow) {
                 DrawHoverGlow(context, leftTop, size, 2, brush, GetHoverGlow(note));
             }
@@ -698,18 +700,18 @@ namespace OpenUtau.App.Controls {
             }
             string displayLyric = note.lyric;
             int txtsize = 12;
-            var textLayout = TextLayoutCache.Get(displayLyric, Brushes.White, txtsize,
+            var textLayout = TextLayoutCache.Get(displayLyric, ThemeManager.NoteTextBrush, txtsize,
                 useUiFont: Preferences.Default.UseUiFontForNotes);
             if (txtsize > size.Height) {
                 return;
             }
             if (textLayout.Height + 5 < size.Height) {
                 txtsize = (int)(12 * (size.Height / textLayout.Height));
-                textLayout = TextLayoutCache.Get(displayLyric, Brushes.White, txtsize,
+                textLayout = TextLayoutCache.Get(displayLyric, ThemeManager.NoteTextBrush, txtsize,
                     useUiFont: Preferences.Default.UseUiFontForNotes);            }
             if (textLayout.Width + 5 > size.Width) {
                 displayLyric = displayLyric[0] + "..";
-                textLayout = TextLayoutCache.Get(displayLyric, Brushes.White, txtsize,
+                textLayout = TextLayoutCache.Get(displayLyric, ThemeManager.NoteTextBrush, txtsize,
                     useUiFont: Preferences.Default.UseUiFontForNotes);
                 if (textLayout.Width + 5 > size.Width) {
                     return;

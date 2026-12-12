@@ -8,7 +8,9 @@
   <Design.DataContext>
     <vm:ExpSelectorViewModel/>
   </Design.DataContext>
-  <Grid Height="22" Width="60" Background="{Binding Background}" PointerPressed="TextBlockPointerPressed">
+  <Border Height="22" Width="54" Margin="3,2,3,0" CornerRadius="4" ClipToBounds="True"
+          Background="{Binding Background}" PointerPressed="TextBlockPointerPressed">
+  <Grid Background="Transparent">
     <ComboBox VerticalAlignment="Center" HorizontalAlignment="Left" Height="22"
               Focusable="False" Foreground="{Binding TagBrush}" Background="Transparent" Width="20"
               SelectedItem="{Binding Descriptor}" ItemsSource="{Binding Descriptors}" SelectedIndex="{Binding SelectedIndex}">
@@ -111,10 +113,11 @@
         </Style>
       </ComboBox.Styles>
     </ComboBox>
-    <Viewbox Margin="20,0,0,0" Height="22" Width="40">
+    <Viewbox Margin="18,0,0,0" Height="22" Width="36">
       <TextBlock Height="22" MinWidth="36" Margin="0,0,4,0" Padding="0,3,0,3"
-                 Foreground="{Binding TagBrush}"
+                 Foreground="{Binding TagBrush}" FontWeight="SemiBold"
                  TextAlignment="Right" Text="{Binding Header}"/>
     </Viewbox>
   </Grid>
+  </Border>
 </UserControl>

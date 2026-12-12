@@ -45,4 +45,11 @@
   <Color x:Key="BlackKeyColorLeft">#FF71A3</Color>
   <Color x:Key="BlackKeyColorRight">#FF347C</Color>
   <Color x:Key="BlackKeyNameColor">#FFFFFF</Color>
+  <SolidColorBrush x:Key="ExpColumnBrush" Color="#E3E6EA"/>
+  <SolidColorBrush x:Key="ExpTabBrush" Color="#F4F5F7"/>
+  <SolidColorBrush x:Key="ExpTabNameBrush" Color="#1C232B"/>
+  <SolidColorBrush x:Key="ExpTabActiveBrush" Color="#17242B"/>
+  <SolidColorBrush x:Key="ExpTabActiveNameBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="ExpTabShadowBrush" Color="#C8ECE7"/>
+  <SolidColorBrush x:Key="ExpTabShadowNameBrush" Color="#07505F"/>
 </ResourceDictionary>

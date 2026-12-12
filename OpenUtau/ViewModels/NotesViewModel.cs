@@ -95,6 +95,8 @@ namespace OpenUtau.App.ViewModels {
         [Reactive] public partial Bitmap? Portrait { get; set; }
         [Reactive] public partial IBrush? PortraitMask { get; set; }
         [Reactive] public partial string WindowTitle { get; set; } = "Piano Roll";
+        /// <summary>Shown in the editor header when the voicebank fixes the track's language.</summary>
+        [Reactive] public partial string LanguageLock { get; set; } = string.Empty;
         [Reactive] public partial SolidColorBrush TrackAccentColor { get; set; } = ThemeManager.GetTrackColor("Blue").AccentColor;
         public double ViewportTicks => viewportTicks.Value;
         public double ViewportTracks => viewportTracks.Value;
@@ -630,9 +632,13 @@ namespace OpenUtau.App.ViewModels {
         private void LoadWindowTitle(UPart? part, UProject? project) {
             if (part == null || project == null) {
                 WindowTitle = "Piano Roll";
+                LanguageLock = string.Empty;
                 return;
             }
-            WindowTitle = project.tracks[part.trackNo].TrackName + " - " + part.DisplayName;
+            var track = project.tracks[part.trackNo];
+            WindowTitle = track.TrackName + " - " + part.DisplayName;
+            var locked = track.GetLockedPhonemizer();
+            LanguageLock = locked == null ? string.Empty : $"\U0001F512 Language locked: {locked.tag}";
         }
 
         private void LoadTrackColor(UPart? part, UProject? project) {
@@ -1345,6 +1351,7 @@ namespace OpenUtau.App.ViewModels {
                 if (cmd is TrackChangeSingerCommand trackChangeSinger) {
                     if (Part != null && trackChangeSinger.track.TrackNo == Part.trackNo) {
                         LoadPortrait(Part, Project);
+                        LoadWindowTitle(Part, Project);
                     }
                 }
                 UpdateIsDiffSinger();
