@@ -18,6 +18,14 @@ jobs:
             10.0.x
       - name: Test
         run: dotnet run --project OpenUtau.Test/OpenUtau.Test.csproj
+      - name: UI screenshots
+        continue-on-error: true
+        run: dotnet run --project OpenUtau.UiTest/OpenUtau.UiTest.csproj
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: OpenUtau.UiTest/bin/**/ui-screenshots/*.png
       - name: Build
         run: dotnet publish OpenUtau -c Release -r win-x64 --self-contained true -p:OnnxRuntimeProvider=DirectML -o bin/OTOLOID
       - name: Add DirectML

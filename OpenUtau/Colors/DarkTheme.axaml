@@ -47,4 +47,8 @@
   <Color x:Key="BlackKeyColorLeft">Transparent</Color>
   <Color x:Key="BlackKeyColorRight">Transparent</Color>
   <Color x:Key="BlackKeyNameColor">#CDCAD4</Color>
+  <LinearGradientBrush x:Key="ToolbarBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#3A3F45"/>
+    <GradientStop Offset="1" Color="#2A2E33"/>
+  </LinearGradientBrush>
 </ResourceDictionary>

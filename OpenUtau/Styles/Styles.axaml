@@ -292,6 +292,44 @@
     <Setter Property="Foreground" Value="{DynamicResource AccentBrush1}"/>
   </Style>
 
+  <Style Selector="Border.toolbar">
+    <Setter Property="Background" Value="{DynamicResource ToolbarBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource NeutralAccentBrushSemi}"/>
+    <Setter Property="BorderThickness" Value="0,1"/>
+  </Style>
+  <Style Selector="Border.toolbar Button, Border.toolbar ToggleButton">
+    <Setter Property="Width" Value="42"/>
+    <Setter Property="Height" Value="36"/>
+    <Setter Property="Margin" Value="0"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Border.toolbar Button.play">
+    <Setter Property="Width" Value="56"/>
+  </Style>
+  <Style Selector="Border.toolbar Button.play /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#0B7285"/>
+  </Style>
+  <Style Selector="Border.lcd">
+    <Setter Property="Background" Value="#17242B"/>
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="Height" Value="36"/>
+    <Setter Property="Padding" Value="16,0"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Border.lcd TextBlock">
+    <Setter Property="Foreground" Value="#8FF0E4"/>
+    <Setter Property="FontFamily" Value="Monospace"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Border.lcd TextBlock.time">
+    <Setter Property="FontSize" Value="20"/>
+    <Setter Property="MinWidth" Value="100"/>
+  </Style>
+
   <Style Selector="Border.playback">
     <Setter Property="CornerRadius" Value="4"/>
     <Setter Property="BorderThickness" Value="1"/>

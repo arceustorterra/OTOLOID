@@ -20,7 +20,9 @@ namespace OpenUtau.App.Views {
         }
 
         /// <summary>Whether CheckForUpdate runs. UI tests turn it off to stay offline.</summary>
-        public static bool CheckForUpdateEnabled { get; set; } = true;
+        public static bool CheckForUpdateEnabled { get; set; }
+        // OTOLOID: off, because the feed is upstream OpenUtau and an update would replace this app.
+            = false;
 
         public static void CheckForUpdate(Action<Window> showDialog, Action closeApplication, TaskScheduler scheduler) {
             if (!CheckForUpdateEnabled) {
