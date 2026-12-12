@@ -11,14 +11,14 @@
   </Design.DataContext>
   <UserControl.Styles>
     <Style Selector="Button.bank">
-      <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundAltHighBrush}"/>
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="BorderBrush" Value="{DynamicResource NeutralAccentBrushSemi}"/>
       <Setter Property="CornerRadius" Value="3"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
     <Style Selector="Button.lang">
-      <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundAltHighBrush}"/>
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="BorderBrush" Value="{DynamicResource NeutralAccentBrushSemi}"/>
       <Setter Property="CornerRadius" Value="3"/>
