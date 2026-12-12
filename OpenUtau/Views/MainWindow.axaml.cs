@@ -1514,6 +1514,10 @@ namespace OpenUtau.App.Views {
         async Task OpenPianoRollAsync(UVoicePart part, int tick) {
             await pianoRollOpen.WaitAsync();
             try {
+                // A closed window still hears notifications, and cannot own a loading window.
+                if (!IsVisible) {
+                    return;
+                }
                 if (pianoRoll == null) {
                     LoadingWindow.BeginLoading(this);
 
@@ -2314,6 +2318,9 @@ namespace OpenUtau.App.Views {
         async Task PromptLicenseKeysAsync(params USinger[] singers) {
             await licensePrompt.WaitAsync();
             try {
+                if (!IsVisible) {
+                    return;
+                }
                 foreach (var singer in singers) {
                     while (singer.IsLicenseLocked) {
                         if (!LicenseKey.IsValidHash(singer.LicenseKeyHash)) {
