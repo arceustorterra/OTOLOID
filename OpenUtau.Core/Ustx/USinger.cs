@@ -225,6 +225,8 @@ namespace OpenUtau.Core.Ustx {
         public virtual int PortraitHeight { get; }
         public virtual string Sample { get; }
         public virtual string DefaultPhonemizer { get; }
+        /// <summary>"lang:" in the voicebank's loid.txt. Null if the voicebank is not locked.</summary>
+        public virtual string? LockedLanguage => null;
         public virtual Encoding TextFileEncoding => Encoding.UTF8;
         public virtual IList<USubbank> Subbanks { get; }
         public virtual IList<UOto> Otos => emptyOtos;

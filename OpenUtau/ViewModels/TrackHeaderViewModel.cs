@@ -81,7 +81,8 @@ namespace OpenUtau.App.ViewModels {
                 RefreshAvatar();
             });
             SelectPhonemizerCommand = ReactiveCommand.Create<PhonemizerFactory>(factory => {
-                if (track.Phonemizer.Id != factory.Id) {
+                var locked = track.GetLockedPhonemizer();
+                if (track.Phonemizer.Id != factory.Id && (locked == null || locked.Id == factory.Id)) {
                     DocManager.Inst.StartUndoGroup("command.track.setting");
                     var phonemizer = factory.Create();
                     Log.Information($"Loading Phonemizer: {phonemizer.ToString()}");
@@ -228,7 +229,14 @@ namespace OpenUtau.App.ViewModels {
             if (singer is USinger selectedSinger) {
                 Log.Information($"Loading Singer: {selectedSinger.Name}");
                 DocManager.Inst.ExecuteCmd(new TrackChangeSingerCommand(DocManager.Inst.Project, targetTrack, selectedSinger));
-                if (!string.IsNullOrEmpty(selectedSinger.Id) &&
+                var lockedLanguage = selectedSinger.Found ? selectedSinger.LockedLanguage : null;
+                var locked = Classic.LoidConfig.FindPhonemizer(lockedLanguage);
+                if (!string.IsNullOrEmpty(lockedLanguage) && locked == null) {
+                    DocManager.Inst.ExecuteCmd(new ErrorMessageNotification(
+                        $"{selectedSinger.Name}: loid.txt asks for the phonemizer \"{lockedLanguage}\", which is not installed. The language is not locked."));
+                }
+                if (locked != null && TryChangePhonemizer(targetTrack, locked.Id)) {
+                } else if (!string.IsNullOrEmpty(selectedSinger.Id) &&
                     Preferences.Default.SingerPhonemizers.TryGetValue(selectedSinger.Id, out var phonemizerName) &&
                     TryChangePhonemizer(targetTrack, phonemizerName)) {
                 } else if (!string.IsNullOrEmpty(selectedSinger.DefaultPhonemizer)) {
@@ -291,6 +299,19 @@ namespace OpenUtau.App.ViewModels {
 
         public void RefreshPhonemizers() {
             var items = new List<MenuItemViewModel>();
+            // A locked voicebank offers its own phonemizer and nothing else.
+            var locked = track?.GetLockedPhonemizer();
+            if (locked != null) {
+                PhonemizerMenuItems = new[] {
+                    new MenuItemViewModel() {
+                        Header = locked.ToString(),
+                        Command = SelectPhonemizerCommand,
+                        CommandParameter = locked,
+                    },
+                };
+                this.RaisePropertyChanged(nameof(PhonemizerMenuItems));
+                return;
+            }
             //Singer default
             if (track != null && track.Singer != null && track.Singer.Found) {
                 var factory = FindPhonemizerByName(track.Singer.DefaultPhonemizer);

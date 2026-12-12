@@ -20,6 +20,8 @@ namespace OpenUtau.Classic {
         public string Sample;
         public string OtherInfo;
         public string DefaultPhonemizer;
+        /// <summary>"lang:" in loid.txt.</summary>
+        public string? LockedLanguage;
         public Encoding TextFileEncoding;
         public USingerType SingerType = USingerType.Classic;
         public List<OtoSet> OtoSets = new List<OtoSet>();
@@ -43,6 +45,7 @@ namespace OpenUtau.Classic {
             OtherInfo = null;
             TextFileEncoding = null;
             SingerType = USingerType.Classic;
+            LockedLanguage = null;
             OtoSets.Clear();
             Subbanks.Clear();
             Id = null;

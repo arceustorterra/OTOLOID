@@ -191,6 +191,7 @@ namespace OpenUtau.Core.Ustx {
             if (Singer != null && Singer.Found) {
                 Singer.EnsureLoaded();
             }
+            EnforceLockedPhonemizer();
             Pipeline.DocumentSnapshotStore.Inst.SetTrack(this);
             if (RendererSettings == null) {
                 RendererSettings = new URenderSettings();
@@ -217,6 +218,22 @@ namespace OpenUtau.Core.Ustx {
                         VoiceColor2Exp.CustomDefaultValue = Math.Clamp(VoiceColor2Exp.CustomDefaultValue, VoiceColor2Exp.min, VoiceColor2Exp.max);
                     }
                 }
+            }
+        }
+
+        /// <summary>The phonemizer the singer's voicebank is locked to, or null.</summary>
+        public PhonemizerFactory? GetLockedPhonemizer() {
+            return Singer != null && Singer.Found ? LoidConfig.FindPhonemizer(Singer.LockedLanguage) : null;
+        }
+
+        /// <summary>
+        /// Puts the track back on its voicebank's phonemizer, however it was changed
+        /// (singer change, saved project, preferences).
+        /// </summary>
+        public void EnforceLockedPhonemizer() {
+            var locked = GetLockedPhonemizer();
+            if (locked != null && Phonemizer.Id != locked.Id) {
+                Phonemizer = locked.Create();
             }
         }
 

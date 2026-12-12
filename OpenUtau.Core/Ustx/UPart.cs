@@ -190,7 +190,7 @@ namespace OpenUtau.Core.Ustx {
                     noteIndexes.Add(noteIndex);
 
                     int pIndex = 0;
-                    if (!string.IsNullOrEmpty(note.PhonemizerOverride)) {
+                    if (!string.IsNullOrEmpty(note.PhonemizerOverride) && track.GetLockedPhonemizer() == null) {
                         pIndex = trackPhonemizers.FindIndex(p => p != null && p.Name == note.PhonemizerOverride);
                         if (pIndex == -1) {
                             if (!overridePhonemizers.TryGetValue(note.PhonemizerOverride, out var newPhonemizer)) {

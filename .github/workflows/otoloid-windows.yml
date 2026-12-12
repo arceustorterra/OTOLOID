@@ -1,0 +1,33 @@
+name: OTOLOID Windows build
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            8.0.x
+            10.0.x
+      - name: Test
+        run: dotnet run --project OpenUtau.Test/OpenUtau.Test.csproj
+      - name: Build
+        run: dotnet publish OpenUtau -c Release -r win-x64 --self-contained true -p:OnnxRuntimeProvider=DirectML -o bin/OTOLOID
+      - name: Add DirectML
+        shell: cmd
+        run: |
+          curl -L https://www.nuget.org/api/v2/package/Microsoft.AI.DirectML/1.15.4 -o Microsoft.AI.DirectML.nupkg
+          mkdir Microsoft.AI.DirectML
+          tar -xf Microsoft.AI.DirectML.nupkg -C Microsoft.AI.DirectML
+          copy /y Microsoft.AI.DirectML\bin\x64-win\DirectML.dll bin\OTOLOID\
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OTOLOID-win-x64
+          path: bin/OTOLOID
