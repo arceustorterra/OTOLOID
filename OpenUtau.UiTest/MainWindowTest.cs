@@ -234,9 +234,14 @@ namespace OpenUtau.UiTest {
             WithMainWindow(nameof(SingerFlyoutScrollsWithWheel), window => WithFakeSingers(40, new int[0], new int[0], singers => {
                 Click(window, FindButtonWithText(window, "welcome.new"));
                 var header = window.GetVisualDescendants().OfType<TrackHeader>().First();
-                Click(window, header.FindControl<Button>("SingerButton")!);
+                var probe = header.FindControl<Button>("SingerButton")!;
+                var at = probe.TranslatePoint(new Point(probe.Bounds.Width / 2, probe.Bounds.Height / 2), window);
+                var hit = at == null ? null : window.InputHitTest(at.Value) as Avalonia.Visual;
+                var chain = hit == null ? "nothing" : string.Join(" < ", hit.GetVisualAncestors().Take(6).Select(v => $"{v.GetType().Name}:{(v as Control)?.Name}").Prepend(hit.GetType().Name));
+                Click(window, probe);
 
                 var flyout = window.GetVisualDescendants().OfType<SingerFlyout>().SingleOrDefault();
+                Assert.True(flyout != null, $"PROBE visible={probe.IsEffectivelyVisible} bounds={probe.Bounds} at={at} header={header.Bounds} hit={chain} errors={string.Join(" | ", HeadlessUi.Errors.Snapshot())}");
                 AssertHasSize(flyout);
                 // The headless platform reports no screens, so set what FitToScreen would work out.
                 flyout.LimitGrid(3, 4);
