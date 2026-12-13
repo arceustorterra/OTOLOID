@@ -76,6 +76,7 @@ namespace OpenUtau.App.Views {
                 AskIfSaveAndContinue = AskIfSaveAndContinue
             };
             InitializeComponent();
+            SimpleModeSwitch.Apply();
             Log.Information("Initialized main window component.");
 
             // Edit commands validate once per frame instead of once per pointer move.

@@ -320,6 +320,7 @@ namespace OpenUtau.Core.Util {
                 """;
             public string RecoveryPath = string.Empty;
             public bool DetachPianoRoll = false;
+            public bool SimpleMode = true;
 
             // ----- Mix FX (post-processing) -----
             // Per-track FX state lives in UTrack.MixFx and the project ustx.

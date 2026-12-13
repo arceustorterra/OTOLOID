@@ -417,6 +417,7 @@ Do you want to continue by splitting at the nearest position after current playh
   <system:String x:Key="exps.type.numerical">Numerical</system:String>
   <system:String x:Key="exps.type.options">Options</system:String>
 
+  <system:String x:Key="hint.emptysong">Click an empty spot on a track to add a part. Then draw your notes in the editor below.</system:String>
   <system:String x:Key="languages.de">German</system:String>
   <system:String x:Key="languages.en">English</system:String>
   <system:String x:Key="languages.es">Spanish</system:String>
@@ -1045,6 +1046,14 @@ General
   <system:String x:Key="tip.notes.zoomy">Scroll here to zoom vertically ▶</system:String>
   <system:String x:Key="tip.playback.loop">Loop playback</system:String>
 
+  <system:String x:Key="toolbar.addvoicebank">Add voicebank</system:String>
+  <system:String x:Key="toolbar.export">Export song</system:String>
+  <system:String x:Key="toolbar.simplemode">Simple mode</system:String>
+  <system:String x:Key="toolbar.simplemode.tip">Hides advanced menus and tools. Turn off to see everything.</system:String>
+  <system:String x:Key="toolbar.tip.end">Go to the end</system:String>
+  <system:String x:Key="toolbar.tip.pause">Pause</system:String>
+  <system:String x:Key="toolbar.tip.play">Play or pause (Space)</system:String>
+  <system:String x:Key="toolbar.tip.start">Go to the start</system:String>
   <system:String x:Key="tracks.clearsinger">Remove singer from this track</system:String>
   <system:String x:Key="tracks.duplicate">Duplicate Track</system:String>
   <system:String x:Key="tracks.duplicatesettings">Duplicate Track Settings</system:String>
@@ -1109,14 +1118,22 @@ General
 Ignored: {2}
 Rename the ignored folder to load it.</system:String>
 
-  <system:String x:Key="welcome.new">New</system:String>
-  <system:String x:Key="welcome.new.description">Create a new project</system:String>
-  <system:String x:Key="welcome.open">Open</system:String>
-  <system:String x:Key="welcome.open.description">Open a local project</system:String>
-  <system:String x:Key="welcome.recent">Recent</system:String>
+  <system:String x:Key="welcome.how">How it works</system:String>
+  <system:String x:Key="welcome.new">New song</system:String>
+  <system:String x:Key="welcome.new.description">Start with an empty song</system:String>
+  <system:String x:Key="welcome.open">Open a song</system:String>
+  <system:String x:Key="welcome.open.description">Open a saved song, or import MIDI, UST and VSQX files</system:String>
+  <system:String x:Key="welcome.recent">Your songs</system:String>
+  <system:String x:Key="welcome.recent.empty">Songs you save will show up here.</system:String>
   <system:String x:Key="welcome.start">Start</system:String>
-  <system:String x:Key="welcome.template">Template</system:String>
+  <system:String x:Key="welcome.step1">Add a voicebank. This is the singer’s voice.</system:String>
+  <system:String x:Key="welcome.step2">Start a new song and choose your voicebank on the track.</system:String>
+  <system:String x:Key="welcome.step3">Click the track to add a part, draw notes, then double-click a note to type its lyric.</system:String>
+  <system:String x:Key="welcome.tagline">Pick a voice, draw notes, type lyrics.</system:String>
+  <system:String x:Key="welcome.template">Templates</system:String>
 
+  <system:String x:Key="welcome.voicebank">Add a voicebank</system:String>
+  <system:String x:Key="welcome.voicebank.description">Install a singer from a .zip file</system:String>
   <system:String x:Key="yamleditor.default">Default: {0}</system:String>
   <system:String x:Key="yamleditor.discarded">{0} has errors, so it can't be saved. Your changes to it were discarded.</system:String>
   <system:String x:Key="yamleditor.errors">Errors: {0}, warnings: {1}. OpenUtau could not load this file; fix the errors to save.</system:String>

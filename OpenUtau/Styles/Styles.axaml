@@ -334,6 +334,43 @@
   <Style Selector="Border.toolbar Button.play:pressed /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="#07505F"/>
   </Style>
+  <Style Selector="Border.toolbar Button.labelled, Border.toolbar ToggleButton.labelled">
+    <Setter Property="Width" Value="NaN"/>
+    <Setter Property="Padding" Value="12,0"/>
+  </Style>
+  <Style Selector="Button.card">
+    <Setter Property="Height" Value="NaN"/>
+    <Setter Property="MinHeight" Value="136"/>
+    <Setter Property="Margin" Value="0"/>
+    <Setter Property="Padding" Value="18"/>
+    <Setter Property="CornerRadius" Value="12"/>
+    <Setter Property="Background" Value="{DynamicResource ButtonFaceBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource NeutralAccentBrushSemi}"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Top"/>
+    <Style Selector="^ TextBlock.title">
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+      <Setter Property="BorderBrush" Value="#0B7285"/>
+    </Style>
+    <Style Selector="^.primary">
+      <Setter Property="Background" Value="#0B7285"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Style Selector="^ TextBlock">
+        <Setter Property="Foreground" Value="White"/>
+      </Style>
+      <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#0E8CA3"/>
+      </Style>
+    </Style>
+  </Style>
   <Style Selector="Border.lcd">
     <Setter Property="Background" Value="#17242B"/>
     <Setter Property="CornerRadius" Value="4"/>

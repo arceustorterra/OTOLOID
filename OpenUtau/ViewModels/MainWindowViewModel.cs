@@ -69,6 +69,15 @@ namespace OpenUtau.App.ViewModels {
         ///0: welcome page, 1: tracks page
         /// </summary>
         [Reactive] public partial int Page { get; set; } = 0;
+        public bool SimpleMode {
+            get => Preferences.Default.SimpleMode;
+            set {
+                Preferences.Default.SimpleMode = value;
+                Preferences.Save();
+                SimpleModeSwitch.Apply();
+                this.RaisePropertyChanged();
+            }
+        }
         public ObservableCollectionExtended<RecentFileInfo> RecentFiles { get; } = new ObservableCollectionExtended<RecentFileInfo>();
         public ObservableCollectionExtended<RecentFileInfo> TemplateFiles { get; } = new ObservableCollectionExtended<RecentFileInfo>();
         [Reactive] public partial bool HasRecovery { get; set; } = false;

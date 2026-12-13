@@ -279,7 +279,7 @@
               <MenuItem Header="{DynamicResource menu.edit.selectall}" InputGesture="Ctrl+A" Command="{Binding SelectAll}"/>
               <MenuItem Header="-" Height="1"/>
               <MenuItem Header="{DynamicResource pianoroll.menu.part.singer}" Click="OnMenuSingers"/>
-              <MenuItem Header="{DynamicResource menu.edit.lockunselectednotes}">
+              <MenuItem Header="{DynamicResource menu.edit.lockunselectednotes}" IsVisible="{DynamicResource AdvancedVisible}">
                 <MenuItem Header="{DynamicResource menu.edit.lockunselectednotes.pitchpoints}" Click="OnMenuLockPitchPoints">
                   <MenuItem.Icon>
                     <CheckBox IsChecked="{Binding LockPitchPoints}" />
@@ -319,13 +319,13 @@
                   <CheckBox IsChecked="{Binding PianoRollDetached}" />
                 </MenuItem.Icon>
               </MenuItem>
-              <MenuItem Header="{DynamicResource prefs.appearance.trackcolor}" Click="OnMenuUseTrackColor">
+              <MenuItem Header="{DynamicResource prefs.appearance.trackcolor}" IsVisible="{DynamicResource AdvancedVisible}" Click="OnMenuUseTrackColor">
                 <MenuItem.Icon>
                   <CheckBox IsChecked="{Binding UseTrackColor}" />
                 </MenuItem.Icon>
               </MenuItem>
               <MenuItem Header="{DynamicResource menu.tools.fullscreen}" InputGesture="F11" Click="OnMenuFullScreen"/>
-              <MenuItem Header="{DynamicResource prefs.appearance.degree}">
+              <MenuItem Header="{DynamicResource prefs.appearance.degree}" IsVisible="{DynamicResource AdvancedVisible}">
                 <MenuItem Header="{DynamicResource prefs.appearance.degree.off}" Click="OnMenuDegreeStyle" Tag="0">
                   <MenuItem.Icon>
                     <CheckBox IsChecked="{Binding DegreeStyle0}" />
@@ -342,7 +342,7 @@
                   </MenuItem.Icon>
                 </MenuItem>
               </MenuItem>
-              <MenuItem Header="{DynamicResource prefs.playback.lockstarttime}">
+              <MenuItem Header="{DynamicResource prefs.playback.lockstarttime}" IsVisible="{DynamicResource AdvancedVisible}">
                 <MenuItem Header="{DynamicResource prefs.playback.lockstarttime.off}" Click="OnMenuLockStartTime" Tag="0">
                   <MenuItem.Icon>
                     <CheckBox IsChecked="{Binding LockStartTime0}" />
@@ -359,7 +359,7 @@
                   </MenuItem.Icon>
                 </MenuItem>
               </MenuItem>
-              <MenuItem Header="{DynamicResource prefs.playback.autoscroll}">
+              <MenuItem Header="{DynamicResource prefs.playback.autoscroll}" IsVisible="{DynamicResource AdvancedVisible}">
                 <MenuItem Header="{DynamicResource prefs.playback.autoscrollmode.off}" Click="OnMenuPlaybackAutoScroll" Tag="0">
                   <MenuItem.Icon>
                     <CheckBox IsChecked="{Binding PlaybackAutoScroll0}" />
@@ -378,7 +378,7 @@
               </MenuItem>
             </MenuItem>
 
-            <MenuItem Header="{DynamicResource pianoroll.menu.batch}">
+            <MenuItem Header="{DynamicResource pianoroll.menu.batch}" IsVisible="{DynamicResource AdvancedVisible}">
               <MenuItem Header="{DynamicResource pianoroll.menu.notes}" ItemsSource="{Binding NoteBatchEdits}" Classes="MenuItemWithSubMenu"/>
               <MenuItem Header="{DynamicResource pianoroll.menu.lyrics}" ItemsSource="{Binding LyricBatchEdits}" Classes="MenuItemWithSubMenu"/>
               <MenuItem Header="{DynamicResource pianoroll.menu.reset}" ItemsSource="{Binding ResetBatchEdits}" Classes="MenuItemWithSubMenu"/>
@@ -386,7 +386,7 @@
               <MenuItem Header="{DynamicResource pianoroll.menu.part.legacypluginexp}" ItemsSource="{Binding LegacyPlugins}" Name="PluginMenu" Classes="MenuItemWithSubMenu"/>
             </MenuItem>
             <MenuItem Header="{DynamicResource pianoroll.menu.lyrics.edit}" Click="OnMenuEditLyrics"/>
-            <MenuItem Header="{DynamicResource pianoroll.menu.notedefaults}" Click="OnMenuNoteDefaults"/>
+            <MenuItem Header="{DynamicResource pianoroll.menu.notedefaults}" IsVisible="{DynamicResource AdvancedVisible}" Click="OnMenuNoteDefaults"/>
           </Menu>
         </Border>
 
@@ -422,17 +422,17 @@
                     </FlyoutBase.AttachedFlyout>
                   </ListBoxItem>
                   <ListBoxItem Classes="toolbar eraserTool" ToolTip.Tip="{DynamicResource pianoroll.tool.eraser}"/>
-                  <ListBoxItem Classes="toolbar knifeTool" ToolTip.Tip="{DynamicResource pianoroll.tool.knife}"/>
-                  <ListBoxItem Classes="toolbar pitchPointTool" ToolTip.Tip="{DynamicResource pianoroll.tool.pitchpoint}"/>
+                  <ListBoxItem Classes="toolbar knifeTool" ToolTip.Tip="{DynamicResource pianoroll.tool.knife}" IsVisible="{DynamicResource AdvancedVisible}"/>
+                  <ListBoxItem Classes="toolbar pitchPointTool" ToolTip.Tip="{DynamicResource pianoroll.tool.pitchpoint}" IsVisible="{DynamicResource AdvancedVisible}"/>
                   <ListBoxItem Classes="toolbar drawPitchTool" ToolTip.Tip="{DynamicResource pianoroll.tool.drawpitch}"/>
-                  <ListBoxItem Classes="toolbar pitchLineTool" ToolTip.Tip="{DynamicResource pianoroll.tool.pitchline}"/>
-                  <ListBoxItem Classes="toolbar pitchSCurveTool" ToolTip.Tip="{DynamicResource pianoroll.tool.pitchscurve}"/>
-                  <ListBoxItem Classes="toolbar pitchSineWaveTool" ToolTip.Tip="{DynamicResource pianoroll.tool.pitchesinewave}"/>
-                  <ListBoxItem Classes="toolbar pitchSmoothenTool" ToolTip.Tip="{DynamicResource pianoroll.tool.pitchsmoothen}"/>
+                  <ListBoxItem Classes="toolbar pitchLineTool" ToolTip.Tip="{DynamicResource pianoroll.tool.pitchline}" IsVisible="{DynamicResource AdvancedVisible}"/>
+                  <ListBoxItem Classes="toolbar pitchSCurveTool" ToolTip.Tip="{DynamicResource pianoroll.tool.pitchscurve}" IsVisible="{DynamicResource AdvancedVisible}"/>
+                  <ListBoxItem Classes="toolbar pitchSineWaveTool" ToolTip.Tip="{DynamicResource pianoroll.tool.pitchesinewave}" IsVisible="{DynamicResource AdvancedVisible}"/>
+                  <ListBoxItem Classes="toolbar pitchSmoothenTool" ToolTip.Tip="{DynamicResource pianoroll.tool.pitchsmoothen}" IsVisible="{DynamicResource AdvancedVisible}"/>
                 </ListBox.Items>
             </ListBox>
             <ToggleButton Classes="toolbar" Margin="0" Padding="1" Height="20" Width="20" IsChecked="{Binding PitchOverwrite}"
-                    ToolTip.Tip="{DynamicResource pianoroll.toggle.overwritepitch}">
+                    ToolTip.Tip="{DynamicResource pianoroll.toggle.overwritepitch}" IsVisible="{DynamicResource AdvancedVisible}">
               <Grid Width="18" Height="18">
                 <Path Classes="filled" Data="M 19.540126 3.1598821 C 19.330126 2.9498825 18.969979 2.9502481 18.759981 3.1602475 L 17.740128 4.1801 L 19.820028 6.2599998 L 20.840246 5.2500134 C 21.060246 5.0300138 21.060246 4.6700018 20.840246 4.4600022 L 19.540126 3.1598821 Z  M 17.149995 4.7702332 L 11.000186 10.920042 L 11.000186 12.999942 L 13.080086 12.999942 L 19.229895 6.8501331 L 17.149995 4.7702332 Z  M 19.879589 13.222841 L 17.879714 13.222475 L 17.879714 16.222471 L 14.879718 16.222471 L 14.879718 18.222712 L 17.879714 18.222712 L 17.879714 21.222708 L 19.879955 21.222708 L 19.879955 18.222712 L 22.879951 18.222712 L 22.879585 16.222837 L 19.879589 16.222837 L 19.879589 13.222841 Z  M 10.059992 11.260237 C 8.4999952 10.230239 6.499898 9.3198861 4.6399018 9.0498865 C 3.5799038 8.8898869 2.4599531 9.1097532 2.0999539 10.259751 C 1.7799545 11.249749 2.2898688 12.249906 2.8698676 13.029906 C 4.2398648 14.859902 6.369998 15.739794 7.9599948 17.31979 C 8.2999942 17.64979 8.7100549 18.040057 8.9100545 18.500057 C 9.1200541 18.940055 9.0701879 18.969971 8.6001889 18.969971 C 7.3601913 18.969971 5.8099483 17.999985 4.7999503 17.359985 L 3.7899638 19.059861 C 5.3199608 19.999859 7.8801301 21.469991 9.7501265 20.849993 C 11.530123 20.149993 11.139771 18.220057 10.239773 17.000059 C 9.349774 15.750061 8.1202131 14.889988 6.8802155 14.05999 C 6.0002173 13.49999 5.1901443 12.79982 4.5401455 11.999822 C 4.2601461 11.669822 3.6901105 11.059774 4.2701093 10.939774 C 4.8601081 10.819776 5.880071 11.399798 6.40007 11.619798 C 7.3100682 11.999798 8.2100072 12.440113 9.0500056 12.960113 L 10.059992 11.260237 Z" >
                   <Path.RenderTransform>
@@ -465,13 +465,13 @@
               </Grid>
             </ToggleButton>
             <ToggleButton Classes="toolbar" Margin="0" Padding="1" Height="20" Width="20" IsChecked="{Binding NotesViewModel.ShowFinalPitch}"
-                          ToolTip.Tip="{DynamicResource pianoroll.toggle.finalpitch}">
+                          ToolTip.Tip="{DynamicResource pianoroll.toggle.finalpitch}" IsVisible="{DynamicResource AdvancedVisible}">
               <Grid Width="18" Height="18">
                 <Path Classes="stroked" Data="M 5.5 11.5 L 8 11.5 L 8.5 11 L 9.5 7 L 10 6.5 L 12.5 6.5"/>
               </Grid>
             </ToggleButton>
             <ToggleButton Classes="toolbar" Margin="0" Padding="1" Height="20" Width="20" IsChecked="{Binding NotesViewModel.ShowWaveform}"
-                          ToolTip.Tip="{DynamicResource pianoroll.toggle.waveform}">
+                          ToolTip.Tip="{DynamicResource pianoroll.toggle.waveform}" IsVisible="{DynamicResource AdvancedVisible}">
               <Grid Width="18" Height="18">
                 <Path Classes="filled" Data="M22 12L20 13L19 14L18 13L17 16L16 13L15 21L14 13L13 15L12 13L11 17L10 13L9 22L8 13L7 19L6 13L5 14L4 13L2 12L4 11L5 10L6 11L7 5L8 11L9 2L10 11L11 7L12 11L13 9L14 11L15 3L16 11L17 8L18 11L19 10L20 11L22 12Z">
                   <Path.RenderTransform>
@@ -493,7 +493,7 @@
               </Grid>
             </ToggleButton>
             <ToggleButton Classes="toolbar" Margin="0" Padding="1" Height="20" Width="20" IsChecked="{Binding ShowPhonemizerTags}"
-                          ToolTip.Tip="{DynamicResource pianoroll.toggle.phonemizer}">
+                          ToolTip.Tip="{DynamicResource pianoroll.toggle.phonemizer}" IsVisible="{DynamicResource AdvancedVisible}">
               <Grid Width="18" Height="18">
                 <Path Classes="filled" Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z">
                   <Path.RenderTransform>
@@ -536,7 +536,7 @@
                              ItemsSource="{Binding NotesViewModel.SnapDivs}" KeyDown="OnSnapDivKeyDown"/>
               </Button.ContextMenu>
             </Button>
-            <Button Margin="0" Padding="0,1" Height="20" Width="40" Background="Transparent" Click="OnKeyMenuButton"
+            <Button Margin="0" Padding="0,1" Height="20" Width="40" Background="Transparent" Click="OnKeyMenuButton" IsVisible="{DynamicResource AdvancedVisible}"
               ToolTip.Tip="{DynamicResource pianoroll.key}">
               <TextBlock Grid.Column="0" Text="{Binding NotesViewModel.KeyText}"
                           TextAlignment="Right" FontSize="10" FontFamily="monospace"
@@ -679,7 +679,7 @@
           </Grid>
         </ToggleButton>
       </Border>
-      <Border Grid.Row="1" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0" Padding="2"
+      <Panel Grid.Row="1" Grid.Column="2" IsVisible="{DynamicResource AdvancedVisible}"><Border Grid.Row="1" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0" Padding="2"
               Width="24" Height="24" Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
               IsVisible="{Binding !NotesViewModel.ShowNoteParams}">
         <ToggleButton Classes="toolbar" Margin="0" Padding="1" Height="20" Width="20" IsChecked="{Binding NotesViewModel.ShowNoteParams}"
@@ -695,7 +695,7 @@
             </Path>
           </Grid>
         </ToggleButton>
-      </Border>
+      </Border></Panel>
       <Button Grid.Row="0" Grid.Column="2" Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Top"
               Classes="toolbar clear" Margin="2"
               Background="{DynamicResource SystemControlBackgroundAltHighBrush}"

@@ -123,6 +123,24 @@ namespace OpenUtau.UiTest {
             });
         }
 
+        [Fact]
+        public void SimpleModeHidesAdvancedMenus() {
+            WithMainWindow(nameof(SimpleModeHidesAdvancedMenus), window => {
+                var viewModel = ViewModelOf(window);
+                Click(window, FindButtonWithText(window, "welcome.new"));
+                var menu = window.FindControl<MenuItem>("ProjectMenu")!;
+
+                viewModel.SimpleMode = true;
+                HeadlessUi.Flush();
+                Assert.False(menu.IsVisible);
+
+                viewModel.SimpleMode = false;
+                HeadlessUi.Flush();
+                Assert.True(menu.IsVisible);
+                viewModel.SimpleMode = true;
+            });
+        }
+
         class FakeSinger : USinger {
             readonly string name;
             readonly USingerType type;
