@@ -8,7 +8,7 @@
   <Design.DataContext>
     <vm:ExpSelectorViewModel/>
   </Design.DataContext>
-  <Border Height="22" Width="54" Margin="3,2,3,0" CornerRadius="4" ClipToBounds="True"
+  <Border Height="22" Width="66" Margin="3,2,3,0" CornerRadius="4" ClipToBounds="True"
           Background="{Binding Background}" PointerPressed="TextBlockPointerPressed">
   <Grid Background="Transparent">
     <ComboBox VerticalAlignment="Center" HorizontalAlignment="Left" Height="22"

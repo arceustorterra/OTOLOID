@@ -36,17 +36,17 @@
   <Color x:Key="WarningColor">#433519</Color>
 
   <!--Keyboard Background-->
-  <Color x:Key="WhiteKeyColorLeft">#CC527C</Color>
-  <Color x:Key="WhiteKeyColorRight">#FF4D8B</Color>
-  <Color x:Key="WhiteKeyNameColor">#FFFFFF</Color>
+  <Color x:Key="WhiteKeyColorLeft">#C9CFD6</Color>
+  <Color x:Key="WhiteKeyColorRight">#C9CFD6</Color>
+  <Color x:Key="WhiteKeyNameColor">#1C232B</Color>
 
-  <Color x:Key="CenterKeyColorLeft">#CCA5B0</Color>
-  <Color x:Key="CenterKeyColorRight">#FFCEDC</Color>
-  <Color x:Key="CenterKeyNameColor">#FF4D8B</Color>
+  <Color x:Key="CenterKeyColorLeft">#A9D9D4</Color>
+  <Color x:Key="CenterKeyColorRight">#BFE6E1</Color>
+  <Color x:Key="CenterKeyNameColor">#07505F</Color>
 
-  <Color x:Key="BlackKeyColorLeft">Transparent</Color>
-  <Color x:Key="BlackKeyColorRight">Transparent</Color>
-  <Color x:Key="BlackKeyNameColor">#CDCAD4</Color>
+  <Color x:Key="BlackKeyColorLeft">#161B21</Color>
+  <Color x:Key="BlackKeyColorRight">#2B333C</Color>
+  <Color x:Key="BlackKeyNameColor">#FFFFFF</Color>
   <LinearGradientBrush x:Key="ToolbarBrush" StartPoint="0%,0%" EndPoint="0%,100%">
     <GradientStop Offset="0" Color="#3A3F45"/>
     <GradientStop Offset="1" Color="#2A2E33"/>

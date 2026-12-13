@@ -587,6 +587,7 @@ namespace OpenUtau.App.Controls {
             leftTop += GetPlaybackBounceOffset(note);
             Point rightBottom = new Point(leftTop.X + size.Width, leftTop.Y + size.Height);
             bool hasError = note.Error;
+            var phonemeNames = new List<string>();
 
             // Check for Phoneme Errors (mimicking PhonemeCanvas behavior)
             if (!hasError && part.phonemes != null) {
@@ -594,6 +595,7 @@ namespace OpenUtau.App.Controls {
                 foreach (var p in part.phonemes) {
                     if (p.Parent == note) {
                         phonemeCount++;
+                        phonemeNames.Add(p.phoneme);
                         // If any attached phoneme has an error, the whole note is flagged
                         if (p.Error) {
                             hasError = true;
@@ -721,6 +723,16 @@ namespace OpenUtau.App.Controls {
                 .WithY(Math.Round(leftTop.Y + (size.Height - textLayout.Height) / 2));
             using (var state = context.PushTransform(Matrix.CreateTranslation(textPosition.X, textPosition.Y))) {
                 textLayout.Draw(context, new Point());
+            }
+            if (phonemeNames.Count > 0 && displayLyric == note.lyric) {
+                var phonemeLayout = TextLayoutCache.Get($"[{string.Join(" ", phonemeNames)}]", ThemeManager.NoteTextBrush,
+                    Math.Max(9, txtsize - 2), useUiFont: Preferences.Default.UseUiFontForNotes);
+                double x = textPosition.X + textLayout.Width + 4;
+                if (x + phonemeLayout.Width + 3 <= leftTop.X + size.Width) {
+                    var at = new Point(x, Math.Round(leftTop.Y + (size.Height - phonemeLayout.Height) / 2));
+                    using var state = context.PushTransform(Matrix.CreateTranslation(at.X, at.Y));
+                    phonemeLayout.Draw(context, new Point());
+                }
             }
         }
 

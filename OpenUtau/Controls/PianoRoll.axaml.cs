@@ -1339,30 +1339,9 @@ namespace OpenUtau.App.Controls {
             args.Pointer.Capture(null);
         }
 
-        public void PhonemeCanvasDoubleTapped(object sender, TappedEventArgs args) {
-            if (ViewModel?.NotesViewModel?.Part == null) {
-                return;
-            }
-            if (sender is not Control control) {
-                return;
-            }
-            var point = args.GetPosition(control);
-            if (editState != null) {
-                editState.End(args.Pointer, point);
-                editState = null;
-                Cursor = null;
-            }
-            var hitInfoAlias = ViewModel.NotesViewModel.HitTest.HitTestAlias(point);
-            var phoneme = hitInfoAlias.phoneme;
-            if (hitInfoAlias.hit) {
-                LyricBox?.Show(ViewModel.NotesViewModel.Part, new LyricBoxPhoneme(phoneme!), phoneme!.phoneme);
-                return;
-            }
-        }
-
         /// <summary>
         /// Opens another part of the open part's track, keeping the view where it is, so a click on
-        /// that part's notes or phonemes in the piano roll goes on to edit them.
+        /// that part's notes in the piano roll goes on to edit them.
         /// </summary>
         void OpenOtherPart(UVoicePart part) {
             var notesVm = ViewModel.NotesViewModel;
@@ -1370,155 +1349,6 @@ namespace OpenUtau.App.Controls {
             DocManager.Inst.ExecuteCmd(new LoadPartNotification(part, notesVm.Project, (int)viewStart));
             notesVm.TickOffset = notesVm.ClampTickOffset(viewStart - part.position);
             AttachExpressions();
-        }
-
-        public async void PhonemeCanvasPointerPressed(object sender, PointerPressedEventArgs args) {
-            LyricBox?.EndEdit();
-            if (ViewModel?.NotesViewModel?.Part == null) {
-                return;
-            }
-            var control = (Control)sender;
-            var point = args.GetCurrentPoint(control);
-            if (editState != null) {
-                return;
-            }
-            if ((point.Properties.IsLeftButtonPressed || point.Properties.IsRightButtonPressed) && args.KeyModifiers == KeyModifiers.None
-                && ViewModel.NotesViewModel.HitTest.HitTestOtherPartPhoneme(point.Position) is UVoicePart otherPart) {
-                // The click goes on as on the open part's phonemes, now in the other part.
-                OpenOtherPart(otherPart);
-            }
-            if (point.Properties.IsLeftButtonPressed) {
-                if (args.KeyModifiers == cmdKey) {
-                    var hitAliasInfo = ViewModel.NotesViewModel.HitTest.HitTestAlias(args.GetPosition(control));
-                    if (hitAliasInfo.hit) {
-                        var singer = ViewModel.NotesViewModel.Project.tracks[ViewModel.NotesViewModel.Part.trackNo].Singer;
-                        if (Preferences.Default.OtoEditor == 1 && !string.IsNullOrEmpty(Preferences.Default.VLabelerPath)) {
-                            Integrations.VLabelerClient.Inst.GotoOto(singer, hitAliasInfo.phoneme.oto);
-                        } else if (Preferences.Default.OtoEditor == 2 && Integrations.SetParamClient.IsAvailable
-                            && hitAliasInfo.phoneme.oto != null) {
-                            try {
-                                await Integrations.SetParamClient.OpenAsync(
-                                    ViewModel.NotesViewModel.Project, singer, hitAliasInfo.phoneme.oto);
-                            } catch (Exception e) {
-                                _ = MessageBox.ShowError(RootWindow, e);
-                            }
-                        } else {
-                            if (MainWindow != null) {
-                                await MainWindow.OpenSingersWindowAsync();
-                            }
-                            RootWindow.Activate();
-                            DocManager.Inst.ExecuteCmd(new GotoOtoNotification(singer, hitAliasInfo.phoneme.oto));
-                        }
-                        return;
-                    }
-                } 
-                // NEW: Alt + Click to show full, copyable error dialog
-                else if (args.KeyModifiers == KeyModifiers.Alt) {
-                    var clickAliasInfo = ViewModel.NotesViewModel.HitTest.HitTestAlias(args.GetPosition(control));
-                    if (clickAliasInfo.hit && clickAliasInfo.phoneme.Error && clickAliasInfo.phoneme.ErrorException != null) {
-                        _ = MessageBox.ShowError(RootWindow, clickAliasInfo.phoneme.ErrorException);
-                        return;
-                    }
-                }
-                var hitInfo = ViewModel.NotesViewModel.HitTest.HitTestPhoneme(point.Position);
-                if (hitInfo.hit) {
-                    var phoneme = hitInfo.phoneme;
-                    var note = phoneme.Parent;
-                    var index = phoneme.index;
-                    if (hitInfo.hitPosition) {
-                        editState = new PhonemeMoveState(
-                            control, ViewModel, this, note.Extends ?? note, phoneme, index);
-                    } else if (hitInfo.hitPreutter) {
-                        editState = new PhonemeChangePreutterState(
-                            control, ViewModel, this, note.Extends ?? note, phoneme, index);
-                    } else if (hitInfo.hitOverlap) {
-                        if (phoneme.Next == null || !phoneme.Next.adjacent) {
-                            return;
-                        }
-                        phoneme = hitInfo.phoneme.Next;
-                        note = phoneme.Parent;
-                        index = phoneme.index;
-                        editState = new PhonemeChangeOverlapState(
-                            control, ViewModel, this, note.Extends ?? note, phoneme, index);
-                    } else if (hitInfo.hitAttackTime) {
-                        editState = new PhonemeChangeAttackTimeState(
-                            control, ViewModel, this, note.Extends ?? note, phoneme, index);
-                    } else if (hitInfo.hitReleaseTime) {
-                        editState = new PhonemeChangeReleaseTimeState(
-                            control, ViewModel, this, note.Extends ?? note, phoneme, index);
-                    }
-                }
-            } else if (point.Properties.IsRightButtonPressed) {
-                editState = new PhonemeResetState(control, ViewModel, this);
-                Cursor = ViewConstants.cursorNo;
-            }
-            if (editState != null) {
-                editState.Begin(point.Pointer, point.Position);
-                editState.Update(point.Pointer, point.Position);
-            }
-        }
-
-        public void PhonemeCanvasPointerMoved(object sender, PointerEventArgs args) {
-            args.Handled = true;
-            if (ViewModel?.NotesViewModel?.Part == null) {
-                return;
-            }
-            if (ValueTipCanvas != null) {
-                valueTipPointerPosition = args.GetCurrentPoint(ValueTipCanvas!).Position;
-            }
-            var control = (Control)sender;
-            var point = args.GetCurrentPoint(control);
-            if (editState != null) {
-                editState.Update(point.Pointer, point.Position);
-                return;
-            }
-            
-            var aliasHitInfo = ViewModel.NotesViewModel.HitTest.HitTestAlias(point.Position);
-            if (aliasHitInfo.hit) {
-                ViewModel.MouseoverPhoneme(aliasHitInfo.phoneme);
-                Cursor = null;
-
-                if (aliasHitInfo.phoneme.Error && aliasHitInfo.phoneme.ErrorException != null) {
-                    // Grab just the main message, ignoring the massive stack trace
-                    string briefMessage = aliasHitInfo.phoneme.ErrorException.Message.Split('\n')[0];
-                    ((IValueTip)this).UpdateValueTip($"{briefMessage}\n({ThemeManager.GetString("phoneme.show.error")})");
-                    ((IValueTip)this).ShowValueTip();
-                } else {
-                    ((IValueTip)this).HideValueTip();
-                }
-                return;
-            }
-            
-            var hitInfo = ViewModel.NotesViewModel.HitTest.HitTestPhoneme(point.Position);
-            if (hitInfo.hitPosition || hitInfo.hitPreutter || hitInfo.hitOverlap || hitInfo.hitAttackTime || hitInfo.hitReleaseTime) {
-                Cursor = ViewConstants.cursorSizeWE;
-                ViewModel.MouseoverPhoneme(null);
-                ((IValueTip)this).HideValueTip(); // Ensure tooltip hides when moving off alias
-                return;
-            }
-            
-            ViewModel.MouseoverPhoneme(null);
-            ((IValueTip)this).HideValueTip(); // Ensure tooltip hides when hovering empty space
-            Cursor = null;
-        }
-
-        public void PhonemeCanvasPointerReleased(object sender, PointerReleasedEventArgs args) {
-            if (editState == null) {
-                return;
-            }
-            if (editState.MouseButton != args.InitialPressMouseButton) {
-                args.Pointer.Capture(null);
-                editState = null;
-                Cursor = null;
-                return;
-            }
-            var control = (Control)sender;
-            var point = args.GetCurrentPoint(control);
-            editState.Update(point.Pointer, point.Position);
-            editState.End(point.Pointer, point.Position);
-            editState = null;
-            Cursor = null;
-            args.Pointer.Capture(null);
         }
 
         public void BackgroundPointerMoved(object sender, PointerEventArgs args) {
@@ -1800,12 +1630,6 @@ namespace OpenUtau.App.Controls {
                 case Key.I:
                     if (isNone) {
                         notesVm.ShowPitch = !notesVm.ShowPitch;
-                        return true;
-                    }
-                    break;
-                case Key.O:
-                    if (isNone) {
-                        notesVm.ShowPhoneme = !notesVm.ShowPhoneme;
                         return true;
                     }
                     break;

@@ -230,22 +230,6 @@ namespace OpenUtau.UiTest {
         });
 
         [Fact]
-        public void ClickingAnotherPartsPhonemeOpensIt() => WithPianoRoll((window, notesVm, canvas, parts) => {
-            var second = parts[1];
-            notesVm.TickWidth = 0.2;
-            notesVm.TickOffset = notesVm.ClampTickOffset(480);
-            HeadlessUi.Flush();
-            Assert.True(notesVm.ShowPhoneme);
-            var phonemeCanvas = window.GetVisualDescendants().OfType<Control>().Single(c => c.GetType().Name == "PhonemeCanvas");
-            // Inside the phoneme's bar, away from its handles.
-            var phoneme = second.phonemes.First();
-            int tick = second.position + phoneme.position + 120 - notesVm.Part!.position;
-            var at = phonemeCanvas.TranslatePoint(new Point(notesVm.TickToneToPoint(tick, 0).X, 45), window)!.Value;
-            Click(window, at);
-            Assert.Same(second, notesVm.Part);
-        });
-
-        [Fact]
         public void NotesCannotBeDrawnBeforeThePartStart() => WithPianoRoll((window, notesVm, canvas, parts) => {
             var second = parts[1];
             DocManager.Inst.ExecuteCmd(new LoadPartNotification(second, DocManager.Inst.Project, second.position));

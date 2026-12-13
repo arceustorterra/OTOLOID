@@ -26,12 +26,12 @@ namespace OpenUtau.App.Views {
         }
         public void Begin(IPointer pointer, Point point) {
             pointer.Capture(element);
-            var tone = vm.NotesViewModel.PointToTone(point);
+            var tone = ToneOfKey(point);
             PlaybackManager.Inst.PlayTone(MusicMath.ToneToFreq(tone));
             activeTone = tone;
         }
         public void Update(IPointer pointer, Point point) {
-            var tone = vm.NotesViewModel.PointToTone(point);
+            var tone = ToneOfKey(point);
             if (activeTone != tone) {
                 PlaybackManager.Inst.EndTone(MusicMath.ToneToFreq(activeTone));
                 PlaybackManager.Inst.PlayTone(MusicMath.ToneToFreq(tone));
@@ -41,6 +41,19 @@ namespace OpenUtau.App.Views {
         public void End(IPointer pointer, Point point) {
             pointer.Capture(null);
             PlaybackManager.Inst.EndTone(MusicMath.ToneToFreq(activeTone));
+        }
+        /// <summary>
+        /// The key under the point. Right of a black key's end, its row belongs to the white keys
+        /// above and below it.
+        /// </summary>
+        private int ToneOfKey(Point point) {
+            var notes = vm.NotesViewModel;
+            int tone = notes.PointToTone(point);
+            if (tone < 0 || !MusicMath.IsBlackKey(tone) || point.X <= element.Bounds.Width * TrackBackground.BlackKeyRatio) {
+                return tone;
+            }
+            double row = point.Y / notes.TrackHeight + notes.TrackOffset;
+            return row - Math.Floor(row) < 0.5 ? tone + 1 : tone - 1;
         }
     }
 
