@@ -58,4 +58,8 @@
   <SolidColorBrush x:Key="ExpTabActiveNameBrush" Color="#0F252A"/>
   <SolidColorBrush x:Key="ExpTabShadowBrush" Color="#3A444F"/>
   <SolidColorBrush x:Key="ExpTabShadowNameBrush" Color="#7FD6CC"/>
+  <SolidColorBrush x:Key="ButtonFaceBrush" Color="#2B333C"/>
+  <SolidColorBrush x:Key="ButtonHoverBrush" Color="#3A444F"/>
+  <SolidColorBrush x:Key="ButtonPressedBrush" Color="#455260"/>
+  <SolidColorBrush x:Key="ButtonCheckedBrush" Color="#1F6E72"/>
 </ResourceDictionary>

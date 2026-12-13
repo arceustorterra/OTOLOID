@@ -21,6 +21,7 @@ namespace OpenUtau.UiTest {
     public class TestAppBuilder {
         // Skia with real drawing so tests can capture screenshots; ReactiveUI as in Program.
         public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App.App>()
+            .WithInterFont()
             .UseSkia()
             .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
             .UseReactiveUI(_ => { });

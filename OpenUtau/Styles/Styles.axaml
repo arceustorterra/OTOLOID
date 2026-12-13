@@ -4,8 +4,8 @@
         xmlns:notif="using:Avalonia.Controls.Notifications">
     <Style>
     <Style.Resources>
-      <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
-      <CornerRadius x:Key="OverlayCornerRadius">0</CornerRadius>
+      <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+      <CornerRadius x:Key="OverlayCornerRadius">8</CornerRadius>
       <x:Double x:Key="MenuFlyoutThemeMinHeight">20</x:Double>
       <Thickness x:Key="MenuFlyoutScrollerMargin">0</Thickness>
       <Thickness x:Key="ComboBoxDropdownContentMargin">0</Thickness>
@@ -153,19 +153,19 @@
     <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundAltHighBrush}" />
 
     <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource NeutralAccentBrush}" />
+      <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}" />
     </Style>
     <Style Selector="^:pressed  /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource NeutralAccentBrushPointerOver}" />
+      <Setter Property="Background" Value="{DynamicResource ButtonPressedBrush}" />
     </Style>
     <Style Selector="^:checked /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource NeutralAccentBrushSemi}" />
+      <Setter Property="Background" Value="{DynamicResource ButtonCheckedBrush}" />
     </Style>
     <Style Selector="^:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource NeutralAccentBrush}" />
+      <Setter Property="Background" Value="{DynamicResource ButtonCheckedBrush}" />
     </Style>
     <Style Selector="^:checked:pressed /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource NeutralAccentBrushPointerOver}" />
+      <Setter Property="Background" Value="{DynamicResource ButtonPressedBrush}" />
     </Style>
   </Style>
 
@@ -180,19 +180,19 @@
     <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundAltHighBrush}" />
 
     <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource NeutralAccentBrush}" />
+      <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}" />
     </Style>
     <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource NeutralAccentBrushPointerOver}" />
+      <Setter Property="Background" Value="{DynamicResource ButtonPressedBrush}" />
     </Style>
     <Style Selector="^:checked /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource NeutralAccentBrushSemi}" />
+      <Setter Property="Background" Value="{DynamicResource ButtonCheckedBrush}" />
     </Style>
     <Style Selector="^:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource NeutralAccentBrush}" />
+      <Setter Property="Background" Value="{DynamicResource ButtonCheckedBrush}" />
     </Style>
     <Style Selector="^:checked:pressed /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource NeutralAccentBrushPointerOver}" />
+      <Setter Property="Background" Value="{DynamicResource ButtonPressedBrush}" />
     </Style>
 
     <Style Selector="^ Path.filled">
@@ -298,19 +298,41 @@
     <Setter Property="BorderThickness" Value="0,1"/>
   </Style>
   <Style Selector="Border.toolbar Button, Border.toolbar ToggleButton">
-    <Setter Property="Width" Value="42"/>
-    <Setter Property="Height" Value="36"/>
+    <Setter Property="Width" Value="40"/>
+    <Setter Property="Height" Value="34"/>
     <Setter Property="Margin" Value="0"/>
     <Setter Property="Padding" Value="0"/>
-    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Background" Value="{DynamicResource ButtonFaceBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource NeutralAccentBrushSemi}"/>
     <Setter Property="HorizontalContentAlignment" Value="Center"/>
     <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+      <Setter Property="BorderBrush" Value="#0B7285"/>
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ButtonPressedBrush}"/>
+    </Style>
+  </Style>
+  <Style Selector="Border.toolbar ToggleButton:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ButtonCheckedBrush}"/>
+    <Setter Property="BorderBrush" Value="#0B7285"/>
   </Style>
   <Style Selector="Border.toolbar Button.play">
-    <Setter Property="Width" Value="56"/>
+    <Setter Property="Width" Value="60"/>
+    <Setter Property="CornerRadius" Value="17"/>
+    <Setter Property="BorderThickness" Value="0"/>
   </Style>
   <Style Selector="Border.toolbar Button.play /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="#0B7285"/>
+  </Style>
+  <Style Selector="Border.toolbar Button.play:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#0E8CA3"/>
+  </Style>
+  <Style Selector="Border.toolbar Button.play:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#07505F"/>
   </Style>
   <Style Selector="Border.lcd">
     <Setter Property="Background" Value="#17242B"/>
@@ -321,7 +343,7 @@
   </Style>
   <Style Selector="Border.lcd TextBlock">
     <Setter Property="Foreground" Value="#8FF0E4"/>
-    <Setter Property="FontFamily" Value="Monospace"/>
+    <Setter Property="FontFamily" Value="Consolas,Menlo,Monospace"/>
     <Setter Property="FontSize" Value="14"/>
     <Setter Property="VerticalAlignment" Value="Center"/>
   </Style>

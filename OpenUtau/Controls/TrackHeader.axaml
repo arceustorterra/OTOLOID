@@ -14,14 +14,14 @@
       <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundAltHighBrush}"/>
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="BorderBrush" Value="{DynamicResource NeutralAccentBrushSemi}"/>
-      <Setter Property="CornerRadius" Value="3"/>
+      <Setter Property="CornerRadius" Value="6"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
     <Style Selector="Button.lang">
       <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundAltHighBrush}"/>
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="BorderBrush" Value="{DynamicResource NeutralAccentBrushSemi}"/>
-      <Setter Property="CornerRadius" Value="3"/>
+      <Setter Property="CornerRadius" Value="6"/>
       <Setter Property="FontSize" Value="11"/>
     </Style>
     <Style Selector="ToggleButton">

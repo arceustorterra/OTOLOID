@@ -8,6 +8,7 @@ using OpenUtau.App;
 
 public class TestAppBuilder {
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>()
+        .WithInterFont()
         .UseHeadless(new AvaloniaHeadlessPlatformOptions());
 }
 

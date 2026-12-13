@@ -79,6 +79,7 @@ namespace OpenUtau.App {
 
             var builder = AppBuilder.Configure<App>()
                 .UsePlatformDetect()
+                .WithInterFont()
                 .LogToTrace()
                 .UseReactiveUI(_ => { })
                 .With(fontOptions)
